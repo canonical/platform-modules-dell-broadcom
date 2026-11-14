@@ -113,11 +113,12 @@ get_reboot_cause() {
 
 
 if [[ "$1" == "init" ]]; then
+   modprobe i2c-ismt
+   modprobe i2c-i801
    modprobe i2c-dev
    modprobe i2c-mux-pca954x
    modprobe pmbus
    modprobe emc2305
-   modprobe dps200
    modprobe dell_n3248te_platform
 
    sys_devices "new_device"
@@ -129,10 +130,9 @@ if [[ "$1" == "init" ]]; then
    echo -2 > /sys/bus/i2c/devices/i2c-0/0-0071/idle_state
 elif [[ "$1" == "deinit" ]]; then
     switch_board_sfp "delete_device"
-    sysdevices "delete_device"
+    sys_devices "delete_device"
 
     modprobe -r dell_n3248te_platform
-    modprobe -r dps200
     modprobe -r emc2305
     modprobe -r pmbus
     modprobe -r i2c-mux-pca954x
