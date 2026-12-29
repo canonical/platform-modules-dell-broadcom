@@ -1,10 +1,15 @@
+#!/bin/sh
+set -e
+
 # postinst script for Z9432f
 
-# Enable Dell-Z9432f-platform-service
-depmod -a
-systemctl enable platform-modules-z9432f.service
-systemctl start platform-modules-z9432f.service
-
+if [ -z "$DPKG_ROOT" ] && [ "$1" = configure ] && [ -f /boot/System.map-#KVERSION# ]; then
+    depmod -a #KVERSION#
+fi
 
 #DEBHELPER#
 
+if [ -z "$DPKG_ROOT" ] && [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+    systemctl start platform-modules-z9432f.service
+fi

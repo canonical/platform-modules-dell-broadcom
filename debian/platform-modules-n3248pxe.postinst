@@ -1,7 +1,15 @@
+#!/bin/sh
+set -e
+
 # postinst script for n3248pxe
 
-# Enable Dell-n3248pxe-platform-service
-depmod -a
-systemctl enable platform-modules-n3248pxe.service
-systemctl start platform-modules-n3248pxe.service
+if [ -z "$DPKG_ROOT" ] && [ "$1" = configure ] && [ -f /boot/System.map-#KVERSION# ]; then
+    depmod -a #KVERSION#
+fi
+
 #DEBHELPER#
+
+if [ -z "$DPKG_ROOT" ] && [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+    systemctl start platform-modules-n3248pxe.service
+fi

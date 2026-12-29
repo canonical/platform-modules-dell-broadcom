@@ -1,5 +1,11 @@
+#!/bin/sh
+set -e
+
 # prerm script for Z9664f
 
-systemctl stop platform-modules-z9664f.service
-systemctl disable platform-modules-z9664f.service
+if [ -z "$DPKG_ROOT" ] && [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    systemctl stop platform-modules-z9664f.service
+    systemctl disable platform-modules-z9664f.service
+fi
 
+#DEBHELPER#

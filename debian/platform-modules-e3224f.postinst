@@ -1,7 +1,15 @@
+#!/bin/sh
+set -e
+
 # postinst script for E3224F
 
-# Enable Dell-E3224F-platform-service
-depmod -a
-systemctl enable platform-modules-e3224f.service
-systemctl start platform-modules-e3224f.service
+if [ -z "$DPKG_ROOT" ] && [ "$1" = configure ] && [ -f /boot/System.map-#KVERSION# ]; then
+    depmod -a #KVERSION#
+fi
+
 #DEBHELPER#
+
+if [ -z "$DPKG_ROOT" ] && [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+    systemctl start platform-modules-e3224f.service
+fi
