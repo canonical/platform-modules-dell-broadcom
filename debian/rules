@@ -85,7 +85,7 @@ override_dh_auto_test:
 
 override_dh_auto_install:
 	(set -e; for mod in $(MODULE_DIRS); do \
-		make -C $(KERNEL_SRC)/build M=$(MOD_SRC_DIR)/$${mod}/modules INSTALL_MOD_PATH=$(MOD_SRC_DIR)/debian/platform-modules-$${mod}/usr modules_install; \
+		make -C $(KERNEL_SRC)/build M=$(MOD_SRC_DIR)/$${mod}/modules INSTALL_MOD_PATH=$(MOD_SRC_DIR)/debian/platform-modules-$${mod} modules_install; \
 		if [ $$mod = "s6000" ]; then \
 			dh_installdirs -pplatform-modules-$${mod} usr/local/bin ; \
 			cp -r $(MOD_SRC_DIR)/$${mod}/scripts/* debian/platform-modules-$${mod}/usr/local/bin; \
@@ -109,9 +109,6 @@ override_dh_installsystemd:
 		esac; \
 		dh_installsystemd -pplatform-modules-$$mod --no-start --no-stop-on-upgrade $$units; \
 	done
-
-override_dh_installdeb:
-	dh_installdeb --define KVERSION=$(KVERSION)
 
 override_dh_auto_clean:
 	(set -e; for mod in $(MODULE_DIRS); do \

@@ -3,10 +3,6 @@ set -e
 
 # postinst script for n3248pxe
 
-if [ -z "$DPKG_ROOT" ] && [ "$1" = configure ] && [ -f /boot/System.map-#KVERSION# ]; then
-    depmod -a #KVERSION#
-fi
-
 #DEBHELPER#
 
 if [ -z "$DPKG_ROOT" ] && [ "$1" = configure ] && [ -d /run/systemd/system ]; then
