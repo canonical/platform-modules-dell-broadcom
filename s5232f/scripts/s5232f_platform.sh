@@ -2,13 +2,20 @@
 
 init_devnum() {
     found=0
-    for devnum in 0 1; do
-        devname=`cat /sys/bus/i2c/devices/i2c-${devnum}/name`
-        # iSMT adapter can be at either dffd0000 or dfff0000
-        if [[ $devname == 'SMBus iSMT adapter at '* ]]; then
-            found=1
-            break
-        fi
+    # Wait up to 30 seconds for the iSMT SMBus adapter to be enumerated by
+    # the kernel. On some boots the platform service starts before the
+    # i2c_ismt driver has created the i2c bus sysfs entries.
+    for attempt in $(seq 1 30); do
+        for devnum in 0 1; do
+            devname=$(cat /sys/bus/i2c/devices/i2c-${devnum}/name 2>/dev/null)
+            # iSMT adapter can be at either dffd0000 or dfff0000
+            if [[ $devname == 'SMBus iSMT adapter at '* ]]; then
+                found=1
+                break
+            fi
+        done
+        [ $found -eq 1 ] && break
+        sleep 1
     done
 
     [ $found -eq 0 ] && echo "cannot find iSMT" && exit 1
@@ -18,6 +25,16 @@ init_devnum() {
 sys_eeprom() {
     case $1 in
         "new_device")    echo 24c16 0x50 > /sys/bus/i2c/devices/i2c-${devnum}/$1
+                         eeprom_attr=/sys/bus/i2c/devices/i2c-${devnum}/${devnum}-0050/eeprom
+                         for ((i = 0; i < 120; i++)); do
+                             [ -e "$eeprom_attr" ] && break
+                             sleep 0.5
+                         done
+                         if [ -e "$eeprom_attr" ]; then
+                             chmod 0444 "$eeprom_attr"
+                         else
+                             echo "s5232f_platform: sys_eeprom: eeprom attribute did not appear" >&2
+                         fi
                          ;;
         "delete_device") echo 0x50 > /sys/bus/i2c/devices/i2c-${devnum}/$1
                          ;;
