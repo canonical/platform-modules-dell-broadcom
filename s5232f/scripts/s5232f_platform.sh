@@ -25,7 +25,7 @@ init_devnum() {
 sys_eeprom() {
     case $1 in
         "new_device")    echo 24c16 0x50 > /sys/bus/i2c/devices/i2c-${devnum}/$1
-                         eeprom_attr=/sys/bus/i2c/devices/i2c-${devnum}/0-0050/eeprom
+                         eeprom_attr=/sys/bus/i2c/devices/i2c-${devnum}/${devnum}-0050/eeprom
                          for ((i = 0; i < 120; i++)); do
                              [ -e "$eeprom_attr" ] && break
                              sleep 0.5
