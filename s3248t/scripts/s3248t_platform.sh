@@ -90,6 +90,8 @@ echo "SYS CPLD: $((`cat /sys/devices/platform/dell-s3248t-cpld.0/sys_cpld_mjr_ve
 }
 
 install_python_api_package() {
+    [ -x /usr/local/bin/sonic-cfggen ] || return 0
+    command -v pip3 >/dev/null 2>&1 || return 0
     device="/usr/share/sonic/device"
     platform=$(/usr/local/bin/sonic-cfggen -H -v DEVICE_METADATA.localhost.platform)
 
@@ -97,6 +99,8 @@ install_python_api_package() {
 }
 
 remove_python_api_package() {
+    [ -x /usr/local/bin/sonic-cfggen ] || return 0
+    command -v pip3 >/dev/null 2>&1 || return 0
     rv=$(pip3 show sonic-platform > /dev/null 2>/dev/null)
     if [ $? -eq 0 ]; then
         rv=$(pip3 uninstall -y sonic-platform > /dev/null 2>/dev/null)
