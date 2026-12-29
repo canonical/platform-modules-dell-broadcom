@@ -1,12 +1,12 @@
+#!/bin/sh
+set -e
+
 # postinst script for Z9100
 
-# Enable Dell-Z9100-platform-service
-depmod -a 
-systemctl enable platform-modules-z9100.service
-systemctl start platform-modules-z9100.service
-
-
-systemctl enable z9100-lpc-monitor.service
-systemctl start z9100-lpc-monitor.service
-
 #DEBHELPER#
+
+if [ -z "$DPKG_ROOT" ] && [ "$1" = configure ] && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+    systemctl start platform-modules-z9100.service
+    systemctl start z9100-lpc-monitor.service
+fi

@@ -1,12 +1,11 @@
 z9664f/scripts/z9664f_platform.sh usr/local/bin
 z9664f/scripts/check_qsfp.sh usr/local/bin
 z9664f/scripts/platform_sensors.py usr/local/bin
-z9664f/scripts/sensors usr/bin
 z9664f/scripts/pcisysfs.py usr/bin
 z9664f/cfg/z9664f-modules.conf etc/modules-load.d
 z9664f/cfg/z9664f-params.conf etc/modprobe.d
-z9664f/systemd/platform-modules-z9664f.service etc/systemd/system
-z9664f/systemd/pddf-platform-init.service etc/systemd/system
+z9664f/systemd/platform-modules-z9664f.service usr/lib/systemd/system
+z9664f/systemd/pddf-platform-init.service usr/lib/systemd/system
 build-z9664f/sonic_platform-1.0-py3-none-any.whl usr/share/sonic/device/x86_64-dell_z9664f-r0
 common/platform_reboot usr/share/sonic/device/x86_64-dell_z9664f-r0
 common/fw-updater usr/local/bin
